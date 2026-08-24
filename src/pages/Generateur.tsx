@@ -7,7 +7,7 @@ import Header from "../components/Header";
 import type { TypeInput } from "../types/TypeInput";
 
 function Generateur() {
-  const [state, formAction, isPending] = useActionState(saveForm, null);
+  const [, formAction, isPending] = useActionState(saveForm, null);
 
   const [baseForm, setBaseForm] = useState<TypeInput[]>(tabinit);
 
@@ -29,7 +29,7 @@ function Generateur() {
     }
   }
 
-  async function saveForm(prev: unknown, formData: FormData) {
+  async function saveForm() {
     const requete = await fetch("http://localhost:3000/form/AddForm", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

@@ -1,54 +1,62 @@
 export const tabinit = [
   // Identity
   {
-    label: "Veuillez entrer le nom",
+    label: "Enter name",
     name: "name",
     type: "text",
+    value: "",
   },
   {
-    label: "Veuillez sélectionner le genre",
+    label: "Select gender",
     name: "gender",
-    type: "select", // ou "text" selon vos besoins
-    options: ["Homme", "Femme", "Autre"],
+    type: "select",
+    options: ["Male", "Female", "Other"],
+    value: "",
   },
   {
-    label: "Veuillez entrer l'âge",
+    label: "Enter age",
     name: "age",
     type: "number",
+    value: "",
   },
 
   // Appearance
   {
-    label: "Veuillez décrire l'apparence",
+    label: "Describe appearance",
     name: "appearance",
     type: "textarea",
+    value: "",
   },
 
   // Background
   {
-    label: "Veuillez entrer son histoire",
+    label: "Enter background",
     name: "background",
     type: "textarea",
+    value: "",
   },
 
   // Psychology
   {
-    label: "Veuillez décrire la psychologie",
+    label: "Describe psychology",
     name: "psychology",
     type: "textarea",
+    value: "",
   },
 
   // Behavior
   {
-    label: "Veuillez décrire le comportement (Behavior)",
+    label: "Describe behavior",
     name: "behavior",
     type: "textarea",
+    value: "",
   },
 
   // Relationships
   {
-    label: "Veuillez décrire les relations",
+    label: "Describe relationships",
     name: "relationships",
     type: "textarea",
+    value: "",
   },
 ];
