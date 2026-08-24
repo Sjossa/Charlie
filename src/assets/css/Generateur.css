@@ -1,0 +1,268 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+body {
+  background-color: oklch(20.68% 0.0184 255.73);
+  color: oklch(95% 0.01 255);
+}
+
+h1,
+h2,
+label {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Style des boutons global (Champagne / Luxe) */
+button,
+input[type="submit"],
+.btn-ajouter {
+  background: oklch(88% 0.03 85);
+  color: oklch(20.68% 0.0184 255.73);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    background: oklch(93% 0.03 85);
+    box-shadow: 0 4px 12px oklch(88% 0.03 85 / 20%);
+  }
+}
+
+.main-contenus {
+  display: flex;
+  background-color: oklch(20.68% 0.0184 255.73);
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-contenus-forms {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 50%;
+  color: oklch(95% 0.01 255);
+  align-items: center;
+  padding: 2rem;
+
+  .form-generation {
+    display: flex;
+    width: 100%;
+    background: linear-gradient(
+      145deg,
+      oklch(24% 0.018 255),
+      oklch(18% 0.018 255)
+    );
+    border: 1px solid oklch(30% 0.018 255);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    fieldset {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border: none;
+      padding: 2rem;
+      width: 100%;
+
+      .champ {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+          font-size: 0.875rem;
+          color: oklch(85% 0.01 255); /* Gris froid sobre */
+        }
+
+        input {
+          width: 100%;
+          padding: 12px;
+          border: 1px solid oklch(32% 0.018 255);
+          border-radius: 8px;
+          background-color: oklch(
+            16% 0.018 255
+          ); /* Fond d'input accordé au fond principal */
+          color: oklch(95% 0.01 255);
+          outline: none;
+          font-family: inherit;
+          transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+
+          &:focus {
+            border-color: oklch(80% 0.08 85); /* Halo Champagne au clic */
+            box-shadow: 0 0 0 3px oklch(80% 0.08 85 / 15%);
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Header & Modal harmonisés */
+header {
+  background-color: oklch(16% 0.018 255);
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+
+  .overlay {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background-color: oklch(12% 0.018 255 / 60%);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+  }
+
+  .modal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: oklch(22% 0.018 255);
+    border: 1px solid oklch(32% 0.018 255);
+    color: oklch(95% 0.01 255);
+    width: max-content;
+    height: max-content;
+    position: relative;
+    padding: 40px 30px;
+    border-radius: 12px;
+    gap: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: transparent;
+      border: none;
+      color: oklch(80% 0.01 255);
+      font-size: 1.8rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 5px;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: oklch(98% 0.01 255);
+      }
+    }
+
+    .champ {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      label {
+        font-size: 0.875rem;
+        color: oklch(85% 0.01 255);
+      }
+
+      input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid oklch(32% 0.018 255);
+        border-radius: 6px;
+        background-color: oklch(16% 0.018 255);
+        color: oklch(95% 0.01 255);
+        outline: none;
+        font-family: inherit;
+
+        &:focus {
+          border-color: oklch(80% 0.08 85);
+        }
+      }
+    }
+  }
+}
+
+.main-contenus-apercu {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+
+  color: oklch(95% 0.01 255);
+  padding: 2rem;
+  box-sizing: border-box;
+
+  .apercu_conteneur {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(
+      145deg,
+      oklch(24% 0.018 255),
+      oklch(18% 0.018 255)
+    );
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    border: 1px solid oklch(32% 0.018 255 / 0.5);
+    border-radius: 12px;
+    width: 100%;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    text-align: left;
+  }
+
+  .apercu_choix {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    select {
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      background-color: oklch(16% 0.018 255);
+      color: oklch(95% 0.01 255);
+      border: 1px solid oklch(35% 0.018 255);
+      font-size: 0.9rem;
+      cursor: pointer;
+      outline: none;
+
+      &:focus {
+        border-color: oklch(60% 0.1 255);
+      }
+    }
+  }
+
+  .apercu_text {
+    margin: 0;
+    padding: 1rem;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: oklch(14% 0.018 255);
+    border: 1px solid oklch(28% 0.018 255);
+    border-radius: 8px;
+    color: oklch(90% 0.01 255);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+}
