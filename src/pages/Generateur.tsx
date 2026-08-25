@@ -5,6 +5,7 @@ import Apercu from "../components/Apercu";
 import Form from "../components/Form";
 import Header from "../components/Header";
 import type { TypeInput } from "../types/TypeInput";
+import { fetchAPI } from "../utils/Url";
 
 function Generateur() {
   const [, formAction, isPending] = useActionState(saveForm, null);
@@ -30,11 +31,9 @@ function Generateur() {
   }
 
   async function saveForm() {
-    const requete = await fetch("http://localhost:3000/form/AddForm", {
+    const requete = await fetchAPI("/form/AddForm", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ baseForm }),
-      credentials: "include",
+      body: JSON.stringify(baseForm),
     });
 
     const reponseServeur = await requete.json();

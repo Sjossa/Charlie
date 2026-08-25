@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import { fetchAPI } from "../utils/Url.tsx";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -18,19 +19,18 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
     const password = formData.get("password") as string;
 
     if (isLogin === false) {
-      const requete = await fetch("http://localhost:3000/auth/Inscription", {
+      const requete = await fetchAPI("/auth/Inscription", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password, isLogin }),
+        credentials: "omit",
       });
       const reponseServeur = await requete.json();
       console.log(reponseServeur);
     } else {
-      const requete = await fetch("http://localhost:3000/auth/Connexion", {
+      const requete = await fetchAPI("/auth/Connexion", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password, isLogin }),
-        credentials: "include",
+        credentials: "omit",
       });
 
       if (requete.ok === true) {
