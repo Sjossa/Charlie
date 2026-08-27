@@ -17,11 +17,12 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
   async function Login(formData: FormData) {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
+    const pseudo = formData.get("pseudo") as string;
 
     if (isLogin === false) {
       const requete = await fetchAPI("/auth/Inscription", {
         method: "POST",
-        body: JSON.stringify({ email, password, isLogin }),
+        body: JSON.stringify({ email, password, pseudo, isLogin }),
         credentials: "omit",
       });
       const reponseServeur = await requete.json();
@@ -29,13 +30,10 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
     } else {
       const requete = await fetchAPI("/auth/Connexion", {
         method: "POST",
-        body: JSON.stringify({ email, password, isLogin }),
-        credentials: "omit",
+        body: JSON.stringify({ pseudo, password, isLogin }),
       });
 
       if (requete.ok === true) {
-        console.log(requete);
-
         setConnected(true);
       }
     }
@@ -54,16 +52,23 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
         <h1>{isLogin ? "Connexion" : "Inscription"}</h1>
 
         <form action={Login} className="form-Inscription">
+          {!isLogin && (
+            <div className="champ">
+              <label>Adresse e-mail</label>
+              <input
+                type="email"
+                placeholder="votre@email.com"
+                name="email"
+                pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                title="Veuillez saisir une adresse e-mail valide"
+                required
+              />
+            </div>
+          )}
+
           <div className="champ">
-            <label>Adresse e-mail</label>
-            <input
-              type="email"
-              placeholder="votre@email.com"
-              name="email"
-              pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
-              title="Veuillez saisir une adresse e-mail valide"
-              required
-            />
+            <label>Votre pseudo</label>
+            <input type="text" placeholder="Pseudo" name="pseudo" required />
           </div>
           <div className="champ">
             <label>Mot de passe</label>

@@ -1,4 +1,6 @@
 import { useContext, useState } from "react";
+import { Link } from "react-router-dom";
+import Charlie from "../assets/image/Charlie.svg";
 import { AuthContext } from "../context/AuthContext";
 import { AuthModal } from "./AuthModa";
 
@@ -11,20 +13,27 @@ function Header() {
   const { connected } = contexteAuth;
 
   return (
-    <header>
-      <h2>Mon Site</h2>
-      {!connected && (
-        <>
-          <button onClick={() => setIsModalOpen(true)}>
+    <>
+      <header className="header">
+        <Link to="/">
+          <img src={Charlie} alt="Logo de Charlie" className="logo" />
+        </Link>
+
+        {connected ? (
+          <Link to="/profil" className="bouton-profil">
+            Mon Profil
+          </Link>
+        ) : (
+          <button className="btn-login" onClick={() => setIsModalOpen(true)}>
             Se connecter / S'inscrire
           </button>
-          <AuthModal
-            isOpen={isModalOpen}
-            onClose={() => setIsModalOpen(false)}
-          />{" "}
-        </>
+        )}
+      </header>
+
+      {!connected && (
+        <AuthModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       )}
-    </header>
+    </>
   );
 }
 

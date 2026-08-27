@@ -1,15 +1,18 @@
+/* =========================================
+   1. RESET & BASE
+========================================= */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+body {
   font-family:
     "Inter",
     system-ui,
     -apple-system,
     sans-serif;
-}
-
-body {
   background-color: oklch(20.68% 0.0184 255.73);
   color: oklch(95% 0.01 255);
 }
@@ -21,7 +24,19 @@ label {
   letter-spacing: -0.01em;
 }
 
-/* Style des boutons global (Champagne / Luxe) */
+/* Utilitaires */
+.text-sm {
+  font-size: 0.85rem;
+}
+
+.color-warning {
+  color: oklch(80% 0.12 70);
+  text-align: center;
+}
+
+/* =========================================
+   2. BOUTONS GLOBAUX
+========================================= */
 button,
 input[type="submit"],
 .btn-ajouter {
@@ -38,76 +53,228 @@ input[type="submit"],
     background 0.2s ease,
     box-shadow 0.2s ease;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: oklch(93% 0.03 85);
     box-shadow: 0 4px 12px oklch(88% 0.03 85 / 20%);
   }
+
+  &:disabled {
+    background-color: oklch(25% 0.01 255) !important;
+    color: oklch(55% 0.01 255) !important;
+    border: 1px solid oklch(30% 0.01 255) !important;
+    cursor: not-allowed;
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 0.6;
+  }
 }
 
-.main-contenus {
+/* =========================================
+   3. HEADER
+========================================= */
+.header {
+  background-color: oklch(16% 0.018 255);
   display: flex;
-  background-color: oklch(20.68% 0.0184 255.73);
-  min-height: 100vh;
   width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  .logo {
+    height: 60px;
+    width: auto;
+    color: aliceblue;
+    filter: brightness(0) invert(1);
+  }
+
+  .btn-login {
+    cursor: pointer;
+  }
 }
 
-.main-contenus-forms {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 50%;
-  color: oklch(95% 0.01 255);
-  align-items: center;
-  padding: 2rem;
+/* =========================================
+   4. MODALE & ANIMATIONS
+========================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
-  .form-generation {
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.overlay {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  background-color: oklch(12% 0.018 255 / 75%);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.25s ease-out forwards;
+  padding: 16px;
+
+  .modal {
     display: flex;
-    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     background: linear-gradient(
       145deg,
       oklch(24% 0.018 255),
-      oklch(18% 0.018 255)
+      oklch(20% 0.018 255)
     );
-    border: 1px solid oklch(30% 0.018 255);
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    border: 1px solid oklch(32% 0.018 255);
+    color: oklch(95% 0.01 255);
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    padding: 40px 32px;
+    border-radius: 16px;
+    gap: 24px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 
-    fieldset {
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: oklch(98% 0.01 255);
+      text-align: center;
+    }
+
+    .close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      color: oklch(70% 0.01 255);
+      font-size: 1.5rem;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        color: oklch(98% 0.01 255);
+        background-color: oklch(35% 0.018 255 / 50%);
+      }
+
+      &:focus-visible {
+        outline: 2px solid oklch(80% 0.08 85);
+        outline-offset: 2px;
+      }
+    }
+
+    .form-Inscription {
       display: flex;
       flex-direction: column;
       gap: 20px;
-      border: none;
-      padding: 2rem;
       width: 100%;
 
       .champ {
         display: flex;
         flex-direction: column;
         gap: 8px;
+        width: 100%;
 
         label {
           font-size: 0.875rem;
-          color: oklch(85% 0.01 255); /* Gris froid sobre */
+          font-weight: 500;
+          color: oklch(85% 0.01 255);
+          margin-left: 4px;
         }
 
         input {
           width: 100%;
-          padding: 12px;
+          padding: 12px 14px;
           border: 1px solid oklch(32% 0.018 255);
           border-radius: 8px;
-          background-color: oklch(
-            16% 0.018 255
-          ); /* Fond d'input accordé au fond principal */
+          background-color: oklch(16% 0.018 255);
           color: oklch(95% 0.01 255);
           outline: none;
           font-family: inherit;
+          font-size: 0.95rem;
           transition:
             border-color 0.2s ease,
             box-shadow 0.2s ease;
 
+          &::placeholder {
+            color: oklch(55% 0.01 255);
+          }
+
           &:focus {
-            border-color: oklch(80% 0.08 85); /* Halo Champagne au clic */
+            border-color: oklch(80% 0.08 85);
             box-shadow: 0 0 0 3px oklch(80% 0.08 85 / 15%);
+          }
+        }
+      }
+
+      .btn_form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 8px;
+        width: 100%;
+
+        .connexion {
+          width: 100%;
+          background-color: oklch(80% 0.08 85);
+          color: #1a202c;
+          border: none;
+          border-radius: 8px;
+          padding: 14px 24px;
+          font-size: 1rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &:hover {
+            background-color: oklch(85% 0.08 85);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px oklch(80% 0.08 85 / 25%);
+          }
+
+          &:active {
+            transform: translateY(0);
+          }
+        }
+
+        button[type="button"] {
+          background: transparent;
+          border: none;
+          color: oklch(75% 0.01 255);
+          font-size: 0.9rem;
+          cursor: pointer;
+          transition: color 0.2s ease;
+          padding: 4px;
+
+          &:hover {
+            color: oklch(95% 0.01 255);
+            text-decoration: underline;
+            text-underline-offset: 4px;
           }
         }
       }
@@ -115,95 +282,196 @@ input[type="submit"],
   }
 }
 
-/* Header & Modal harmonisés */
-header {
-  background-color: oklch(16% 0.018 255);
+/* =========================================
+   5. LAYOUT PRINCIPAL
+========================================= */
+.main-contenus {
   display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   width: 100%;
-  justify-content: space-between;
 
-  .overlay {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    background-color: oklch(12% 0.018 255 / 60%);
-    backdrop-filter: blur(8px);
-    justify-content: center;
-    align-items: center;
-    z-index: 50;
+  @media (min-width: 900px) {
+    flex-direction: row;
   }
+}
 
-  .modal {
+/* =========================================
+   6. FORMULAIRE DE GÉNÉRATION
+========================================= */
+.main-contenus-forms {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+  align-items: center;
+  padding: 2rem;
+
+  .form_chang {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    background-color: oklch(22% 0.018 255);
-    border: 1px solid oklch(32% 0.018 255);
-    color: oklch(95% 0.01 255);
-    width: max-content;
-    height: max-content;
-    position: relative;
-    padding: 40px 30px;
-    border-radius: 12px;
+    margin-bottom: 8px;
     gap: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 
-    .close {
-      position: absolute;
-      top: 10px;
-      right: 15px;
-      background: transparent;
+    button {
+      background-color: #e5d9c5;
+      color: #1a202c;
       border: none;
-      color: oklch(80% 0.01 255);
-      font-size: 1.8rem;
+      border-radius: 8px;
+      padding: 10px 24px;
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
-      line-height: 1;
-      padding: 5px;
-      transition: color 0.2s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease-in-out;
+      flex: 1;
 
       &:hover {
-        color: oklch(98% 0.01 255);
+        background-color: #f4ebd9;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      &:active {
+        transform: translateY(0);
       }
     }
+  }
 
-    .champ {
+  .form-generation {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    background: linear-gradient(
+      145deg,
+      oklch(24% 0.018 255),
+      oklch(18% 0.018 255)
+    );
+    border: 1px solid oklch(30% 0.018 255);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    fieldset {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-
-      label {
-        font-size: 0.875rem;
-        color: oklch(85% 0.01 255);
-      }
+      gap: 24px;
+      border: none;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      margin: 0;
 
       input {
         width: 100%;
-        padding: 10px 14px;
+        padding: 14px 16px;
         border: 1px solid oklch(32% 0.018 255);
-        border-radius: 6px;
+        border-radius: 8px;
         background-color: oklch(16% 0.018 255);
         color: oklch(95% 0.01 255);
         outline: none;
         font-family: inherit;
+        font-size: 0.95rem;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+
+        &::placeholder {
+          color: oklch(55% 0.01 255);
+        }
 
         &:focus {
           border-color: oklch(80% 0.08 85);
+          box-shadow: 0 0 0 3px oklch(80% 0.08 85 / 15%);
+        }
+      }
+
+      input[name="titre"] {
+        font-size: 1.1rem;
+        font-weight: 500;
+        background-color: oklch(20% 0.018 255);
+      }
+
+      .champ {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        label {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: oklch(85% 0.01 255);
+          margin-left: 4px;
+        }
+
+        /* Bouton secondaire (ex: "Ajouter input") */
+        button {
+          margin-top: 4px;
+          background-color: transparent;
+          border: 1px dashed oklch(45% 0.018 255);
+          color: oklch(85% 0.01 255);
+          border-radius: 8px;
+          padding: 12px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &:hover:not(:disabled) {
+            background-color: oklch(26% 0.018 255);
+            border-color: oklch(80% 0.08 85);
+            color: oklch(95% 0.01 255);
+          }
+        }
+      }
+
+      /* Boutons principaux sous fieldset (ex: "Sauvegarder") */
+      & > button {
+        width: 100%;
+        background-color: oklch(80% 0.08 85);
+        color: #1a202c;
+        border: none;
+        border-radius: 8px;
+        padding: 14px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin-top: 8px;
+
+        &:hover:not(:disabled) {
+          background-color: oklch(85% 0.08 85);
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px oklch(80% 0.08 85 / 25%);
+        }
+
+        &:active:not(:disabled) {
+          transform: translateY(0);
+        }
+
+        /* Variante du dernier bouton principal */
+        &:last-of-type:not(:disabled) {
+          background-color: oklch(30% 0.018 255);
+          color: oklch(90% 0.01 255);
+          margin-top: -8px;
+
+          &:hover {
+            background-color: oklch(35% 0.018 255);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+          }
         }
       }
     }
   }
 }
 
+/* =========================================
+   7. APERÇU
+========================================= */
 .main-contenus-apercu {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  width: 100%;
-
-  color: oklch(95% 0.01 255);
+  flex: 1;
   padding: 2rem;
-  box-sizing: border-box;
 
   .apercu_conteneur {
     display: flex;
@@ -265,4 +533,91 @@ header {
     overflow-wrap: anywhere;
     text-align: start;
   }
+}
+
+/* =========================================
+   8. PAGE PROFIL
+========================================= */
+.profil_page {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem;
+}
+
+.profil_carte {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: oklch(20.438% 0.00428 264.518);
+  width: 100%;
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  color: oklch(95% 0.01 255);
+
+  .profil_base {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    width: 100%;
+    text-align: left;
+
+    .profil_infos {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    p {
+      margin: 0;
+      color: oklch(85% 0.01 255);
+    }
+
+    .avatar_placeholder {
+      flex-shrink: 0;
+      position: relative;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: oklch(50% 0.1 257);
+      border: 4px solid oklch(88% 0.03 85);
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
