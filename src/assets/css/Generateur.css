@@ -307,6 +307,16 @@ input[type="submit"],
   align-items: center;
   padding: 2rem;
 
+  .choix_forme {
+    background-color: oklch(16% 0.018 255);
+    color: #e5d9c5;
+    width: 100%;
+
+    option{
+
+    }
+  }
+
   .form_chang {
     display: flex;
     justify-content: space-between;

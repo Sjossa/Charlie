@@ -1,5 +1,5 @@
 import { useAuth } from "../context/AuthContext.tsx";
-import { useEditForm } from "../utils/form_hook";
+import { useEditForm } from "../utils/formUtils.tsx";
 
 function Profil() {
   const { userData } = useAuth();

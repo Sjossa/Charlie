@@ -28,6 +28,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             const data = databrut.user;
 
             if (data) {
+              console.log(data);
+
               setUserData(data);
             } else {
               console.error("Structure inattendue", databrut);

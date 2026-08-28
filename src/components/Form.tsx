@@ -1,29 +1,23 @@
-import type { TypeInput } from "../types/TypeInput";
+import type { useFormBuilder } from "../hook/useFormBuilder.tsx";
 
 interface FormProps {
-  formAction: (formData: FormData) => void;
-  baseForm: TypeInput[];
-  addInput: (formData: FormData) => void;
-  updateValue: (index: number, value: string) => void;
-  isPending: boolean;
-  changeformMoins: () => void;
-  changeForm: () => void;
-  connected: boolean;
-  saveCharacter: (formData: FormData) => void;
-  titre: string;
+  formBuilder: ReturnType<typeof useFormBuilder>;
 }
 
-function Form({
-  formAction,
-  baseForm,
-  addInput,
-  updateValue,
-  isPending,
-  changeForm,
-  changeformMoins,
-  connected,
-  saveCharacter,
-}: FormProps) {
+function Form({ formBuilder }: FormProps) {
+  const {
+    formAction,
+    baseForm,
+    addInput,
+    updateValue,
+    isPending,
+    changeForm,
+    changeFormMoins,
+    connected,
+    saveCharacter,
+    title,
+  } = formBuilder;
+
   return (
     <div className="main-contenus-forms">
       <form action={formAction} className="form-generation">
@@ -32,8 +26,7 @@ function Form({
 
           {connected && (
             <div className="form_chang">
-              {" "}
-              <button type="button" onClick={changeformMoins}>
+              <button type="button" onClick={changeFormMoins}>
                 Précédent
               </button>
               <button type="button" onClick={changeForm}>
@@ -43,10 +36,26 @@ function Form({
           )}
 
           {connected && (
+            <div>
+              <label htmlFor="choix_form">
+                Choisissez quel type de formulaire afficher :
+              </label>
+              <select name="choix_form" id="choix_form" className="choix_forme">
+                <option value="vide">Vos formulaires vides</option>
+                <option value="caractères">
+                  Vos formulaires de caractères
+                </option>
+              </select>
+            </div>
+          )}
+
+          {connected && (
             <input
               type="text"
               placeholder="veuillez donnez un titre a votre formulaire"
               name="titre"
+              value={title}
+              required
             />
           )}
 

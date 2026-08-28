@@ -8,4 +8,5 @@ export interface User {
   email: string;
   pseudo: string;
   forms: FormItem[];
+  title: FormItem[];
 }
