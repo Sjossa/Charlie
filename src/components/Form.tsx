@@ -16,6 +16,10 @@ function Form({ formBuilder }: FormProps) {
     connected,
     saveCharacter,
     title,
+    setTitle,
+    setform,
+    formvalue,
+    setFormvalue,
   } = formBuilder;
 
   return (
@@ -40,7 +44,12 @@ function Form({ formBuilder }: FormProps) {
               <label htmlFor="choix_form">
                 Choisissez quel type de formulaire afficher :
               </label>
-              <select name="choix_form" id="choix_form" className="choix_forme">
+              <select
+                name="choix_form"
+                id="choix_form"
+                className="choix_forme"
+                onChange={(e) => setform(e.target.value)}
+              >
                 <option value="vide">Vos formulaires vides</option>
                 <option value="caractères">
                   Vos formulaires de caractères
@@ -55,6 +64,7 @@ function Form({ formBuilder }: FormProps) {
               placeholder="veuillez donnez un titre a votre formulaire"
               name="titre"
               value={title}
+              onChange={(e) => setTitle(e.target.value)}
               required
             />
           )}
@@ -66,7 +76,10 @@ function Form({ formBuilder }: FormProps) {
                 type={champActuel.type}
                 name={champActuel.name}
                 value={champActuel.value || ""}
-                onChange={(e) => updateValue(index, e.target.value)}
+                onChange={(e) => {
+                  updateValue(index, e.target.value);
+                  setFormvalue(e.target.value);
+                }}
               />
             </div>
           ))}
@@ -90,7 +103,10 @@ function Form({ formBuilder }: FormProps) {
             Sauvegarder le modèle de formulaire
           </button>
 
-          <button disabled={!connected || isPending} formAction={saveCharacter}>
+          <button
+            disabled={!connected || isPending || formvalue === ""}
+            formAction={saveCharacter}
+          >
             Sauvegarder le personnage
           </button>
         </fieldset>

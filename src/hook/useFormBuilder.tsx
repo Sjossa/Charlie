@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { tabinit } from "../assets/data/tab-init";
 import { useAuth } from "../context/AuthContext.tsx";
 import {
+  getCharacterApi,
   saveCharacterApi,
   saveFormApi,
 } from "../services/form/formService.tsx";
@@ -35,6 +36,23 @@ export function useFormBuilder() {
     return "";
   });
 
+  const [form, setform] = useState<string>("");
+  const [formvalue, setFormvalue] = useState<string>("");
+
+  async function getActiveForms() {
+    if (form === "vide" || !form) {
+      return userData?.forms;
+    }
+    try {
+      const dataCharacterBrut = await getCharacterApi();
+      return dataCharacterBrut.userCharacter?.forms;
+    } catch {
+      alert("Impossible de charger le personnage");
+      return null;
+    }
+  }
+
+  //apercu
   function updateValue(index: number, newValue: string) {
     setBaseForm((prev) => {
       const newTab = [...prev];
@@ -56,8 +74,9 @@ export function useFormBuilder() {
     }
   }
 
-  function changeForm() {
-    const forms = userData?.forms;
+  //Changement de form
+  async function changeForm() {
+    const forms = await getActiveForms();
     if (!forms || forms.length === 0) return;
 
     const futurCompteur = compteur + 1;
@@ -66,15 +85,18 @@ export function useFormBuilder() {
       setCompteur(-1);
       setBaseForm(tabinit);
       setTitle("");
+      setFormvalue("");
     } else {
       setCompteur(futurCompteur);
       setBaseForm(parseForm(forms[futurCompteur].form));
       setTitle(forms[futurCompteur].title);
+
+      console.log(forms[futurCompteur].form);
     }
   }
 
-  function changeFormMoins() {
-    const forms = userData?.forms;
+  async function changeFormMoins() {
+    const forms = await getActiveForms();
     if (!forms || forms.length === 0) return;
 
     const futurCompteur = compteur - 1;
@@ -88,6 +110,7 @@ export function useFormBuilder() {
       setCompteur(-1);
       setBaseForm(tabinit);
       setTitle("");
+      setFormvalue("");
     } else {
       setCompteur(futurCompteur);
       setBaseForm(parseForm(forms[futurCompteur].form));
@@ -122,5 +145,9 @@ export function useFormBuilder() {
     changeForm,
     changeFormMoins,
     saveCharacter,
+    setTitle,
+    setform,
+    formvalue,
+    setFormvalue,
   };
 }

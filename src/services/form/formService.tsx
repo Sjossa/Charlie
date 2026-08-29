@@ -5,33 +5,45 @@ export async function saveFormApi(
   titre: FormDataEntryValue | null,
   baseForm: TypeInput[],
   isUpdating: boolean,
-) {
+): Promise<void> {
   const endpoint = isUpdating ? "/form/updateForm" : "/form/AddForm";
 
   const payloadForm = isUpdating
     ? baseForm
     : baseForm.map((champ) => ({ ...champ, value: "" }));
 
-  const requete = await fetchAPI(endpoint, {
+  const response = await fetchAPI(endpoint, {
     method: "POST",
     body: JSON.stringify({ titre, formulaire: payloadForm }),
   });
 
-  if (!requete.ok) {
-    console.error("Erreur lors de la sauvegarde");
+  if (!response.ok) {
+    throw new Error("Erreur lors de la sauvegarde du formulaire");
   }
 }
 
 export async function saveCharacterApi(
   titre: FormDataEntryValue | null,
   baseForm: TypeInput[],
-) {
-  const requete = await fetchAPI("/form/AddForm", {
+): Promise<void> {
+  const response = await fetchAPI("/form/AddFormCharacter", {
     method: "POST",
     body: JSON.stringify({ titre, formulaire: baseForm }),
   });
 
-  if (!requete.ok) {
-    console.error("Erreur lors de la sauvegarde du personnage");
+  if (!response.ok) {
+    throw new Error("Erreur lors de la sauvegarde du personnage");
   }
+}
+
+export async function getCharacterApi() {
+  const response = await fetchAPI("/form/getCharactere", {
+    method: "GET",
+  });
+
+  if (!response.ok) {
+    throw new Error("Erreur lors de la récupération du personnage");
+  }
+
+  return await response.json();
 }
