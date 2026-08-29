@@ -90,8 +90,7 @@ export function useFormBuilder() {
       setCompteur(futurCompteur);
       setBaseForm(parseForm(forms[futurCompteur].form));
       setTitle(forms[futurCompteur].title);
-
-      console.log(forms[futurCompteur].form);
+      return forms;
     }
   }
 
@@ -149,5 +148,6 @@ export function useFormBuilder() {
     setform,
     formvalue,
     setFormvalue,
+    compteur,
   };
 }

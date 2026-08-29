@@ -20,6 +20,7 @@ function Form({ formBuilder }: FormProps) {
     setform,
     formvalue,
     setFormvalue,
+    compteur,
   } = formBuilder;
 
   return (
@@ -30,7 +31,11 @@ function Form({ formBuilder }: FormProps) {
 
           {connected && (
             <div className="form_chang">
-              <button type="button" onClick={changeFormMoins}>
+              <button
+                type="button"
+                onClick={changeFormMoins}
+                disabled={compteur === -1}
+              >
                 Précédent
               </button>
               <button type="button" onClick={changeForm}>
