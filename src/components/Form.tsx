@@ -21,6 +21,7 @@ function Form({ formBuilder }: FormProps) {
     formvalue,
     setFormvalue,
     compteur,
+    isNextDisabled,
   } = formBuilder;
 
   return (
@@ -38,7 +39,11 @@ function Form({ formBuilder }: FormProps) {
               >
                 Précédent
               </button>
-              <button type="button" onClick={changeForm}>
+              <button
+                type="button"
+                onClick={changeForm}
+                disabled={isNextDisabled}
+              >
                 Suivant
               </button>
             </div>
@@ -104,15 +109,24 @@ function Form({ formBuilder }: FormProps) {
               🔒 Connectez-vous pour activer la sauvegarde.
             </p>
           )}
-          <button disabled={!connected || isPending} formAction={formAction}>
-            Sauvegarder le modèle de formulaire
+          <button
+            disabled={!connected || isPending || title === ""}
+            formAction={formAction}
+          >
+            {isNextDisabled
+              ? "Mettre a jour le formulaire"
+              : "Sauvegarder le modèle de formulaire"}
           </button>
 
           <button
-            disabled={!connected || isPending || formvalue === ""}
+            disabled={
+              !connected || isPending || formvalue === "" || title === ""
+            }
             formAction={saveCharacter}
           >
-            Sauvegarder le personnage
+            {isNextDisabled
+              ? "Mettre a jour le Personnage"
+              : "Sauvegarder le Personnage"}
           </button>
         </fieldset>
       </form>

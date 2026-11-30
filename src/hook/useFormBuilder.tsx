@@ -1,4 +1,4 @@
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { tabinit } from "../assets/data/tab-init";
 import { useAuth } from "../context/AuthContext.tsx";
@@ -36,23 +36,25 @@ export function useFormBuilder() {
     return "";
   });
 
+  const [characterForms, setCharacterForms] = useState<[] | null>(null);
   const [form, setform] = useState<string>("");
   const [formvalue, setFormvalue] = useState<string>("");
 
-  async function getActiveForms() {
-    if (form === "vide" || !form) {
-      return userData?.forms;
+  useEffect(() => {
+    if (form === "caractères") {
+      getCharacterApi()
+        .then((data) => setCharacterForms(data.userCharacter?.forms || []))
+        .catch(() => alert("Impossible de charger le personnage"));
     }
-    try {
-      const dataCharacterBrut = await getCharacterApi();
-      return dataCharacterBrut.userCharacter?.forms;
-    } catch {
-      alert("Impossible de charger le personnage");
-      return null;
-    }
-  }
+  }, [form]);
 
-  //apercu
+  const activeForms = form === "caractères" ? characterForms : userData?.forms;
+
+  const isNextDisabled =
+    !activeForms ||
+    activeForms.length === 0 ||
+    compteur + 1 >= activeForms.length;
+
   function updateValue(index: number, newValue: string) {
     setBaseForm((prev) => {
       const newTab = [...prev];
@@ -74,37 +76,33 @@ export function useFormBuilder() {
     }
   }
 
-  //Changement de form
-  async function changeForm() {
-    const forms = await getActiveForms();
-    if (!forms || forms.length === 0) return;
+  function changeForm() {
+    if (!activeForms || activeForms.length === 0) return;
 
     const futurCompteur = compteur + 1;
 
-    if (futurCompteur >= forms.length) {
+    if (futurCompteur >= activeForms.length) {
       setCompteur(-1);
       setBaseForm(tabinit);
       setTitle("");
       setFormvalue("");
     } else {
       setCompteur(futurCompteur);
-      setBaseForm(parseForm(forms[futurCompteur].form));
-      setTitle(forms[futurCompteur].title);
-      return forms;
+      setBaseForm(parseForm(activeForms[futurCompteur].form));
+      setTitle(activeForms[futurCompteur].title);
     }
   }
 
-  async function changeFormMoins() {
-    const forms = await getActiveForms();
-    if (!forms || forms.length === 0) return;
+  function changeFormMoins() {
+    if (!activeForms || activeForms.length === 0) return;
 
     const futurCompteur = compteur - 1;
 
     if (futurCompteur < -1) {
-      const lastIndex = forms.length - 1;
+      const lastIndex = activeForms.length - 1;
       setCompteur(lastIndex);
-      setBaseForm(parseForm(forms[lastIndex].form));
-      setTitle(forms[lastIndex].title);
+      setBaseForm(parseForm(activeForms[lastIndex].form));
+      setTitle(activeForms[lastIndex].title);
     } else if (futurCompteur === -1) {
       setCompteur(-1);
       setBaseForm(tabinit);
@@ -112,8 +110,8 @@ export function useFormBuilder() {
       setFormvalue("");
     } else {
       setCompteur(futurCompteur);
-      setBaseForm(parseForm(forms[futurCompteur].form));
-      setTitle(forms[futurCompteur].title);
+      setBaseForm(parseForm(activeForms[futurCompteur].form));
+      setTitle(activeForms[futurCompteur].title);
     }
   }
 
@@ -149,5 +147,6 @@ export function useFormBuilder() {
     formvalue,
     setFormvalue,
     compteur,
+    isNextDisabled,
   };
 }

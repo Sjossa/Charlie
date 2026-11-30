@@ -19,7 +19,7 @@ function Header() {
           <img src={Charlie} alt="Logo de Charlie" className="logo" />
         </Link>
 
-        {connected ? (
+        {/* {connected ? (
           <Link to="/profil" className="bouton-profil">
             Mon Profil
           </Link>
@@ -27,7 +27,7 @@ function Header() {
           <button className="btn-login" onClick={() => setIsModalOpen(true)}>
             Se connecter / S'inscrire
           </button>
-        )}
+        )} */}
       </header>
 
       {!connected && (
